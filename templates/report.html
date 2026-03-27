@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white p-8">
+
+<h1 class="text-3xl font-bold mb-6">🔍 Security Report</h1>
+
+<p class="mb-4">URL: <span class="text-blue-400">{{ url }}</span></p>
+
+<!-- ERROR DISPLAY -->
+{% if headers.error %}
+    <div class="bg-red-500 text-white p-4 rounded mb-6">
+        <strong>Error:</strong> {{ headers.error }}
+    </div>
+{% endif %}
+
+<!-- SCORE -->
+<div class="mb-8">
+    <div class="text-5xl font-bold mb-2">
+        Grade: {{ score.grade }}
+    </div>
+    <div class="text-xl">
+        Score: {{ score.score }}/100
+    </div>
+</div>
+
+<!-- HEADERS TABLE -->
+<h2 class="text-2xl mb-4">Security Headers</h2>
+
+<table class="w-full border border-gray-700 mb-8">
+    <thead>
+        <tr class="bg-gray-800">
+            <th class="p-2 text-left">Header</th>
+            <th class="p-2">Present</th>
+            <th class="p-2 text-left">Value</th>
+            <th class="p-2">Severity</th>
+            <th class="p-2 text-left">Flag</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for header, data in headers.items() %}
+            {% if header != "error" %}
+            <tr class="border-t border-gray-700">
+                <td class="p-2">{{ header }}</td>
+
+                <td class="text-center">
+                    {% if data.present %}
+                        <span class="text-green-400">✅</span>
+                    {% else %}
+                        <span class="text-red-400">❌</span>
+                    {% endif %}
+                </td>
+
+                <td class="p-2 break-all">{{ data.value }}</td>
+
+                <td class="text-center">
+                    {% if data.severity == "HIGH" %}
+                        <span class="bg-red-500 px-2 py-1 rounded">HIGH</span>
+                    {% elif data.severity == "MEDIUM" %}
+                        <span class="bg-yellow-500 px-2 py-1 rounded">MEDIUM</span>
+                    {% else %}
+                        <span class="bg-green-500 px-2 py-1 rounded">LOW</span>
+                    {% endif %}
+                </td>
+
+                <td class="p-2">
+                    {{ data.flag if data.flag else "-" }}
+                </td>
+            </tr>
+            {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- TLS SECTION -->
+<h2 class="text-2xl mb-4">TLS Information</h2>
+
+<div class="bg-gray-800 p-4 rounded">
+    <p><strong>Host:</strong> {{ tls.host }}</p>
+    <p><strong>Protocol:</strong> {{ tls.protocol if tls.protocol else "N/A" }}</p>
+    <p>
+        <strong>Certificate Valid:</strong>
+        {% if tls.valid_cert %}
+            <span class="text-green-400">Yes</span>
+        {% else %}
+            <span class="text-red-400">No</span>
+        {% endif %}
+    </p>
+
+    <p class="mt-2"><strong>Issues:</strong></p>
+    <ul class="list-disc ml-6">
+        {% for issue in tls.issues %}
+            <li>{{ issue }}</li>
+        {% endfor %}
+        {% if not tls.issues %}
+            <li>No issues found</li>
+        {% endif %}
+    </ul>
+</div>
+
+</body>
+</html>

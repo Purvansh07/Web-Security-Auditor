@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Auditor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center h-screen">
+
+<div class="text-center">
+    <h1 class="text-3xl font-bold mb-6">🔍 Web Security Auditor</h1>
+
+    <form action="/analyze" method="post" class="flex gap-2 justify-center">
+        <input 
+            type="text" 
+            name="url" 
+            placeholder="https://example.com"
+            class="px-4 py-2 rounded text-black w-80"
+            required
+        >
+        <button 
+            type="submit"
+            class="bg-blue-500 px-4 py-2 rounded hover:bg-blue-600">
+            Analyze
+        </button>
+    </form>
+</div>
+
+</body>
+</html>
